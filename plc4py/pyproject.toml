@@ -17,7 +17,11 @@
 # under the License.
 #
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+# setuptools >= 77 emits Metadata-Version: 2.4 in the wheel metadata, which the
+# twine bundled with pypa/gh-action-pypi-publish (v1.11.0, Docker image) rejects
+# (it only supports up to 2.3). Pin the backend to keep metadata at 2.3 or lower.
+# Revisit once the publish action ships a twine that understands 2.4.
+requires = ["setuptools>=61.0,<77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
